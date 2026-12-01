@@ -1,0 +1,119 @@
+.hero {
+  background-color: #0bda8f;
+}
+
+.hero .eyebrow,
+.hero-copy > p,
+.hero-proof {
+  color: #184c3d;
+}
+
+.hero h1 span {
+  color: #135a42;
+}
+
+.hero .live-dot {
+  background: #155c43;
+  box-shadow: 0 0 0 4px #68e6b5;
+}
+
+.search-wrap,
+.filters,
+.job-card,
+.empty-state,
+.card-main,
+.floating-card,
+.cta-section {
+  background-color: #0bda8f;
+}
+
+.job-card,
+.filters,
+.search-wrap,
+.empty-state {
+  border-color: #31c998;
+}
+
+.job-company p,
+.job-age,
+.filter-group > select,
+.check-list label,
+.results-toolbar label,
+.section-heading p {
+  color: #285a48;
+}
+
+.job-meta span {
+  background-color: #43dfa7;
+  color: #184c3d;
+}
+
+.job-meta span.salary {
+  background-color: #70e9bd;
+  color: #184c3d;
+}
+
+.chart-bars i {
+  background: #74e8bd;
+}
+
+.job-card:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(125deg, #0bda8f, #0bdaa9, #0eaa40, #e4d00a, #0bda8f);
+  background-size: 350% 350%;
+  animation: first-card-wave 9s ease-in-out infinite;
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.job-card:first-child:hover {
+  -webkit-animation: first-card-wave 9s ease-in-out infinite, slide-top-hover 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+  animation: first-card-wave 9s ease-in-out infinite, slide-top-hover 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+  box-shadow: 0 16px 32px #183b3230;
+}
+
+.slide-top {
+  -webkit-animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+  animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+.job-card.slide-top {
+  -webkit-animation: first-card-wave 9s ease-in-out infinite, slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+  animation: first-card-wave 9s ease-in-out infinite, slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+@-webkit-keyframes slide-top {
+  from { margin-top: 10px; }
+  to { margin-top: 0; }
+}
+
+@keyframes slide-top {
+  from { margin-top: 10px; }
+  to { margin-top: 0; }
+}
+
+@-webkit-keyframes slide-top-hover {
+  from { -webkit-transform: translateY(0) scale(1); }
+  to { -webkit-transform: translateY(-7px) scale(1.015); }
+}
+
+@keyframes slide-top-hover {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-7px) scale(1.015); }
+}
+
+@keyframes first-card-wave {
+  0%, 100% { background-position: 0% 48%; }
+  50% { background-position: 100% 53%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-card:first-child,
+  .job-card:first-child:hover {
+    -webkit-animation: none;
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+}
