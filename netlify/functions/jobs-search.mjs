@@ -104,7 +104,7 @@ export default async request => {
   }
 
   const cityNames = { 'مكة المكرمة': 'Makkah', 'جدة': 'Jeddah', 'الطائف': 'Taif' };
-  const cityTerms = city ? cityNames[city] || city : 'Makkah Jeddah Taif';
+  const cityTerms = city ? cityNames[city] || city : '';
   const targetCities = city ? [cityTerms] : Object.values(cityNames);
   const terms = [q, category, cityTerms].filter(Boolean);
   const upstream = new URL('https://jsearch.p.rapidapi.com/search-v2');
