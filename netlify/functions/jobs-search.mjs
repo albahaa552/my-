@@ -106,37 +106,49 @@ export default async request => {
   const cityNames = { 'مكة المكرمة': 'Makkah', 'جدة': 'Jeddah', 'الطائف': 'Taif' };
   const cityTerms = city ? cityNames[city] || city : '';
   const targetCities = city ? [cityTerms] : Object.values(cityNames);
-  const terms = [q, category, cityTerms].filter(Boolean);
-  const upstream = new URL('https://jsearch.p.rapidapi.com/search-v2');
-  upstream.searchParams.set('query', `${terms.length ? terms.join(' ') + ' ' : ''}jobs in Saudi Arabia`);
-  upstream.searchParams.set('country', 'sa');
-  upstream.searchParams.set('language', 'ar');
-  upstream.searchParams.set('date_posted', datePosted);
-  upstream.searchParams.set('page', String(page));
-  upstream.searchParams.set('num_pages', '1');
-  upstream.searchParams.set('fields', 'employer_name,job_publisher,job_title,job_country,job_city,job_apply_link,job_employment_type,job_posted_at,job_is_remote,job_salary_currency,job_min_salary,job_max_salary,job_salary_period,job_required_experience');
+  const defaultAllCities = !city && !q && !category;
+  const queries = defaultAllCities
+    ? Object.values(cityNames).map(name => `jobs in ${name} Saudi Arabia`)
+    : [`${[q, category, cityTerms].filter(Boolean).join(' ') || 'jobs'} in Saudi Arabia`];
+  const fields = 'employer_name,job_publisher,job_title,job_country,job_city,job_apply_link,job_employment_type,job_posted_at,job_is_remote,job_salary_currency,job_min_salary,job_max_salary,job_salary_period,job_required_experience';
 
-  let response;
+  let batches;
   try {
-    response = await fetch(upstream, {
-      headers: { 'X-RapidAPI-Key': key, 'X-RapidAPI-Host': 'jsearch.p.rapidapi.com' },
-      signal: AbortSignal.timeout(12_000),
-    });
-  } catch {
-    return json(502, { error: 'job_search_unavailable' });
+    batches = await Promise.all(queries.map(async query => {
+      const upstream = new URL('https://jsearch.p.rapidapi.com/search-v2');
+      upstream.searchParams.set('query', query);
+      upstream.searchParams.set('country', 'sa');
+      upstream.searchParams.set('language', 'ar');
+      upstream.searchParams.set('date_posted', datePosted);
+      upstream.searchParams.set('page', String(page));
+      upstream.searchParams.set('num_pages', '1');
+      upstream.searchParams.set('fields', fields);
+      const response = await fetch(upstream, {
+        headers: { 'X-RapidAPI-Key': key, 'X-RapidAPI-Host': 'jsearch.p.rapidapi.com' },
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (!response.ok) throw new Error(response.status === 429 ? 'job_search_rate_limited' : [401, 403].includes(response.status) ? 'job_search_provider_auth' : 'job_search_unavailable');
+      const payload = await response.json();
+      const records = Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.data?.jobs) ? payload.data.jobs : null;
+      if (!records) throw new Error('job_search_invalid_response');
+      return records;
+    }));
+  } catch (error) {
+    return json(502, { error: error.message?.startsWith('job_search_') ? error.message : 'job_search_unavailable' });
   }
-  if (!response.ok) { const error = response.status === 429 ? 'job_search_rate_limited' : [401, 403].includes(response.status) ? 'job_search_provider_auth' : 'job_search_unavailable'; return json(502, { error }); }
 
-  let payload;
-  try { payload = await response.json(); } catch { return json(502, { error: 'job_search_invalid_response' }); }
-  const records = Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.data?.jobs) ? payload.data.jobs : null;
-  if (!records) return json(502, { error: 'job_search_invalid_response' });
-
-  const upstreamCount = records.length;
-  let jobs = records.map(normalize).filter(job => job.applyUrl && /^https:\/\//i.test(job.applyUrl) && targetCities.includes(canonicalJobCity(job.city.split('،')[0]) || ''));
+  const upstreamCount = batches.reduce((total, records) => total + records.length, 0);
+  const unique = new Map();
+  for (const record of batches.flat()) {
+    const job = normalize(record);
+    if (job.applyUrl && /^https:\/\//i.test(job.applyUrl) && targetCities.includes(canonicalJobCity(job.city.split('،')[0]) || '')) {
+      unique.set(job.id || job.applyUrl, job);
+    }
+  }
+  let jobs = [...unique.values()];
   if (minSalary > 0) jobs = jobs.filter(job => job.salary !== null && job.salary >= minSalary);
   if (experience) jobs = jobs.filter(job => job.experience === experience);
   if (types.size) jobs = jobs.filter(job => types.has(job.type));
   const headers = { 'cache-control': 'public, max-age=0, s-maxage=180, stale-while-revalidate=300' };
-  return json(200, { jobs, count: jobs.length, page, hasMore: upstreamCount >= 10 && page < 10 }, headers);
+  return json(200, { jobs, count: jobs.length, page, hasMore: batches.some(records => records.length >= 10) && page < 10 }, headers);
 };
