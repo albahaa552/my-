@@ -135,3 +135,57 @@
 .job-meta span{font-family:var(--font)!important;font-variant-numeric:lining-nums tabular-nums;color:#53645a;font-size:11px;font-weight:600;letter-spacing:.02em}
 .job-meta span.salary{font-weight:700;color:#426934}
 .filter-group select{font-family:var(--font)!important;font-variant-numeric:lining-nums tabular-nums;font-size:12px!important;color:#42594a!important}
+
+/* Refined visual system: calm, readable and consistent across the page. */
+:root {
+  --ink: #183b32;
+  --ink2: #244c41;
+  --muted: #6e7d74;
+  --green: #28644f;
+  --lime: #c8e6a2;
+  --paper: #f7f8f5;
+  --line: #e4e9e2;
+}
+body { background: #f7f8f5; color: #183b32; }
+.topbar { background: rgba(250, 251, 249, .96); border-color: #e7ebe5; }
+.hero {
+  background: linear-gradient(115deg, #f0f5ed 0%, #f7f8f5 62%, #edf3e8 100%);
+  border-radius: 0 0 22px 22px;
+  margin-bottom: 23px;
+}
+.hero .eyebrow, .hero-copy > p, .hero-proof { color: #68786e; }
+.hero h1 span { color: #65874e; }
+.hero .live-dot { background: #729a55; box-shadow: 0 0 0 4px #e0ead7; }
+.orbit { border-color: #dce5d6; }
+.art-sun { background: #e6eedc; }
+.search-wrap, .filters, .job-card, .empty-state, .card-main, .floating-card {
+  background-color: #fff;
+}
+.cta-section { background: #edf2e8; }
+.search-wrap, .filters, .job-card, .empty-state { border-color: #e3e9e1; }
+.job-card { border-radius: 12px; padding: 17px 18px 14px; }
+.job-card:hover { border-color: #cbd8c5; box-shadow: 0 9px 26px #183b3210; }
+.job-card:first-child {
+  background: #fff;
+  background-image: none;
+  animation: none;
+}
+.job-card:first-child:hover { animation: none; }
+.job-card.slide-top { animation: none; }
+.job-meta span { background: #f2f5f0; color: #596b60; }
+.job-meta span.salary { background: #edf4e7; color: #4f713e; }
+.primary-button { background: #214f40; }
+.primary-button:hover { background: #173f32; }
+.search-button, .dialog-submit { background: #214f40; }
+.search-tab.active:after { background: #6f9256; }
+.search-status { background: #edf4e7; color: #4f6c50; }
+.load-more:hover { background: #fff; border-color: #cbd8c5; }
+.account-main { box-shadow: 0 18px 55px #183b3210; }
+:where(button, a, input, select):focus-visible {
+  outline: 2px solid #82a66b;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .hero { border-radius: 0 0 18px 18px; margin-bottom: 13px; }
+  .job-card { padding: 14px 13px 12px; }
+}
