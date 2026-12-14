@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <title>حسابي | مسار</title>
+  <link rel="stylesheet" href="bobby-font.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="account-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">م</span><span>مَسار<span class="brand-dot">.</span></span></a>
+    <div class="header-actions"><button class="text-button" id="signOutBtn">تسجيل الخروج</button></div>
+  </header>
+  <main class="account-main" id="accountContent" hidden>
+    <div class="eyebrow"><span class="live-dot"></span> حسابك في مسار</div>
+    <h1>مرحبًا بعودتك</h1>
+    <p>تم تسجيل الدخول باستخدام Supabase Auth.</p>
+    <div class="account-card"><span>البريد الإلكتروني</span><strong id="accountEmail"></strong></div>
+    <a class="primary-button" href="index.html">استكشف الوظائف</a>
+  </main>
+  <p class="account-loading" id="accountStatus" role="status">جارٍ التحقق من جلستك…</p>
+  <script type="module" src="account.js"></script>
+</body>
+</html>
