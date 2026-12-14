@@ -40,7 +40,9 @@ $('#dialogSubmit').addEventListener('click',async()=>{
       : await supabase.auth.signUp({email,password,options:{data:{full_name:$('#nameInput').value.trim()},emailRedirectTo:new URL('account.html',window.location.href).href}});
     if(result.error)throw result.error;
     if(authMode==='signup'&&!result.data.session){dialog.close();showToast('أرسلنا رابط تأكيد إلى بريدك الإلكتروني.');return}
-    dialog.close();window.location.href='account.html';
+    setSignedIn(result.data.user);
+    dialog.close();
+    showToast(authMode==='login'?'تم تسجيل الدخول بنجاح.':'تم إنشاء حسابك وتسجيل دخولك.');
   }catch(error){errorBox.textContent=error.message||'تعذر تسجيل الدخول. تحقق من بياناتك وحاول مرة أخرى.';errorBox.hidden=false}
   finally{button.disabled=false}
 });
