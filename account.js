@@ -3,27 +3,41 @@ import { supabase, isSupabaseConfigured } from './supabase-client.js';
 const content = document.querySelector('#accountContent');
 const status = document.querySelector('#accountStatus');
 
-if (!isSupabaseConfigured) {
-  status.textContent = 'أضف رابط مشروع Supabase والمفتاح العام في supabase-config.js أولًا.';
-} else {
-  const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-    if (!session) window.location.replace('index.html?auth=required');
-  });
+function showSignedInUser(user) {
+  document.querySelector('#accountEmail').textContent = user.email ?? '';
+  status.hidden = true;
+  content.hidden = false;
+}
 
-  const { data: { user }, error } = await supabase.auth.getUser();
-  if (error || !user) {
-    window.location.replace('index.html?auth=required');
-  } else {
-    document.querySelector('#accountEmail').textContent = user.email ?? '';
-    status.hidden = true;
-    content.hidden = false;
+if (!isSupabaseConfigured) {
+  status.textContent = 'إعداد تسجيل الدخول غير مكتمل. حدّث الصفحة أو تواصل مع الدعم.';
+} else {
+  try {
+    // getSession reads the session persisted by signInWithPassword. Calling
+    // getUser here adds another network round trip and can leave this page
+    // showing its spinner even after Supabase has accepted the login.
+    const { data: { session }, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    if (!session?.user) {
+      window.location.replace('index.html?auth=required');
+    } else {
+      showSignedInUser(session.user);
+    }
+  } catch {
+    status.textContent = 'تعذر التحقق من تسجيل الدخول الآن. حدّث الصفحة وحاول مرة أخرى.';
   }
 
-  document.querySelector('#signOutBtn').addEventListener('click', async () => {
-    const { error: signOutError } = await supabase.auth.signOut();
-    if (signOutError) status.textContent = 'تعذر تسجيل الخروج. حاول مرة أخرى.';
-    else window.location.replace('index.html');
+  document.querySelector('#signOutBtn').addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    status.hidden = false;
+    status.textContent = 'جارٍ تسجيل الخروج…';
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      status.textContent = 'تعذر تسجيل الخروج. حاول مرة أخرى.';
+      button.disabled = false;
+      return;
+    }
+    window.location.replace('index.html');
   });
-
-  window.addEventListener('pagehide', () => subscription.unsubscribe(), { once: true });
 }
