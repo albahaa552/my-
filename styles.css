@@ -189,3 +189,15 @@ body { background: #f7f8f5; color: #183b32; }
   .hero { border-radius: 0 0 18px 18px; margin-bottom: 13px; }
   .job-card { padding: 14px 13px 12px; }
 }
+
+/* Masar landing page refinement */
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.main-nav a{transition:color .18s ease}.main-nav a:hover{color:#214f40}
+.hero{min-height:430px;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;border:1px solid #e8eee5;border-top:0;border-radius:0 0 26px 26px;padding:48px 58px 40px}
+.hero-copy{max-width:520px}.hero h1{font-size:clamp(42px,4.2vw,57px);line-height:1.2}.hero-copy>p{max-width:455px;font-size:15px;line-height:1.9}.hero-proof{margin-top:17px;font-size:12px}
+.hero-actions{display:flex;align-items:center;gap:20px;margin-top:23px}.hero-cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:13px 20px}.hero-cta span{color:#c8e6a2;font-size:17px}.hero-secondary{color:#496357;font-size:12px;text-decoration:none}.hero-secondary:hover{color:#214f40;text-decoration:underline}
+.hero-cities{display:flex;align-items:center;gap:7px;margin-top:20px}.hero-cities span{padding:5px 10px;border:1px solid #dfe8d9;border-radius:20px;background:#fff9;color:#526a5a;font-size:10px}.hero-cities small{margin-right:3px;color:#87948a;font-size:10px}
+.hero-art{min-width:0}.card-main{box-shadow:0 22px 48px #183b321b}.search-wrap{margin-top:-3px;border-radius:16px;padding-inline:26px}.search-field{min-height:58px}.search-button{border-radius:10px}.jobs-section{padding-top:4px}.section-heading h2{font-size:27px}.content-layout{grid-template-columns:238px minmax(0,1fr);gap:22px}.filters{position:sticky;top:96px}.results-toolbar{min-height:40px}.job-list{gap:12px}.job-card{padding:18px 19px 15px;border-radius:13px}.job-company h3{font-size:14px}.job-company p{font-size:11px}.job-meta{gap:8px}.job-meta span{border:1px solid #edf0eb;border-radius:6px}.job-meta span.salary{border-color:#e4eddb}.load-more{transition:background .18s ease,border-color .18s ease,color .18s ease}.load-more:hover{color:#214f40}.cta-section{border:1px solid #e4eadf}.trusted{padding-top:4px}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr;gap:12px;padding-inline:34px}.hero h1{font-size:45px}.content-layout{grid-template-columns:215px minmax(0,1fr)}.filters{position:static}}
+@media(max-width:680px){.hero{grid-template-columns:1fr;gap:4px;padding:34px 7vw 18px;border-radius:0 0 20px 20px}.hero h1{font-size:clamp(38px,10vw,46px)}.hero-copy>p{font-size:14px}.hero-actions{gap:15px;margin-top:18px}.hero-cta{padding:12px 16px}.hero-cities{flex-wrap:wrap;margin-top:15px}.hero-cities small{flex-basis:100%;margin-top:3px}.hero-art{height:255px}.search-wrap{margin-top:8px}.section-heading h2{font-size:23px}.content-layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
